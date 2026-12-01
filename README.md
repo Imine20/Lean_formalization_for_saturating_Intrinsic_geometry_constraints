@@ -48,9 +48,9 @@ The full replay rejects `sorryAx`, additional project axioms, and unsafe or part
 ## Formalization scope
 
 - **Theorem 1.1:** general qubit stabilizer families with the specified generating lists, ordinary Pauli distance, componentwise finite intrinsic dimension (including disconnected graphs), the two general inequalities, and the gate-dependent inequality for every permitted hierarchy level. Gates act on the actual complex codespace.
-- **Theorem 1.2:** one CSS family for every real $\beta\ge2$, including $\beta=2$, with the stated parameters and graph geometry, the chosen and minimum connected-presentation intrinsic dimensions, and the original full listed-check Hamiltonian. Its unperturbed ground space has exactly dimension $2^k$, gap at least $1$, and the stated local correctability and scalar compression. Perturbation constants are uniform in the family index, perturbation, number of terms, and $t\in[0,1]$.
-- **Meaning of perturbed degeneracy:** the original text below says “degeneracy $2^k$” while also allowing splitting. The Lean theorem proves an isolated band containing the lowest $2^k$ eigenvalues, with exponentially small possible internal splitting and a gap of at least $1/2$ above the band. It does **not** assert that the single lowest perturbed eigenvalue always has exact multiplicity $2^k$. The original wording is retained, not silently strengthened or replaced.
-- **Geometric constants:** the public capacity theorem exposes constants uniform within the quantified family. The manuscript's surrounding discussion of dependence only on common geometric constants can be justified by a mathematical diagonalization argument; a separate public Lean corollary parameterized explicitly by the doubling constant $Q$ is not included.
+- **Theorem 1.2:** one CSS family for every real $`\beta\ge2`$, including $`\beta=2`$, with the stated parameters and graph geometry, the chosen and minimum connected-presentation intrinsic dimensions, and the original full listed-check Hamiltonian. Its unperturbed ground space has exactly dimension $`2^k`$, gap at least $`1`$, and the stated local correctability and scalar compression. Perturbation constants are uniform in the family index, perturbation, number of terms, and $`t\in[0,1]`$.
+- **Meaning of perturbed degeneracy:** the original text below says “degeneracy $`2^k`$” while also allowing splitting. The Lean theorem proves an isolated band containing the lowest $`2^k`$ eigenvalues, with exponentially small possible internal splitting and a gap of at least $`1/2`$ above the band. It does **not** assert that the single lowest perturbed eigenvalue always has exact multiplicity $`2^k`$. The original wording is retained, not silently strengthened or replaced.
+- **Geometric constants:** the public capacity theorem exposes constants uniform within the quantified family. The manuscript's surrounding discussion of dependence only on common geometric constants can be justified by a mathematical diagonalization argument; a separate public Lean corollary parameterized explicitly by the doubling constant $`Q`$ is not included.
 
 The proofs establish these formal endpoints. They do not certify every intervening argument or every appendix in the manuscript. In particular, the gate proof uses finite tent-field and moment arguments in place of the manuscript's Gaussian/continuous-chaining construction. The stability proof constructs and bounds the finite local Schrieffer–Wolff procedure and transfers the spectral estimates to the original Hamiltonian.
 
@@ -60,10 +60,10 @@ Transcribed from `update_1.tex` (SHA-256 `e83ebf6787539144e7313f3234562bb6717bae
 
 ## Theorem 1.1
 
-Let $\{\mathcal C_m\}_{m\in\mathbb N}$ be a family of qubit stabilizer
-codes with parameters $[\![n_m,k_m,d_m]\!]$ and $k_m\ge1$, and let
-$G_m$ be the check connectivity graph of its specified generating list.
-For $\beta\geq 2$ and $m\in\mathbb{N}_+$,
+Let $`\{\mathcal C_m\}_{m\in\mathbb N}`$ be a family of qubit stabilizer
+codes with parameters $`[\![n_m,k_m,d_m]\!]`$ and $`k_m\ge1`$, and let
+$`G_m`$ be the check connectivity graph of its specified generating list.
+For $`\beta\geq 2`$ and $`m\in\mathbb{N}_+`$,
 
 **(1)** **Intrinsic code capacity I.**
 Assume that the graph family has *finite intrinsic dimension*
@@ -75,14 +75,14 @@ and satisfies
 \qquad\text{(1.1)}
 ```
 
-with $C_b$ independent of $m,v,r$. Then, without any gate assumption,
+with $`C_b`$ independent of $`m,v,r`$. Then, without any gate assumption,
 
 ```math
  k d^{\frac{2}{\beta-1}}\le K_{\mathrm I}n.
 \qquad\text{(1.2)}
 ```
 
-The exponent $\beta$ in the volume bound need not equal the intrinsic
+The exponent $`\beta`$ in the volume bound need not equal the intrinsic
 dimension of the family.
 
 **(2)** **Intrinsic code capacity II.**
@@ -93,8 +93,8 @@ distance bound is
  d^{\frac{\beta}{\beta-1}}\le K_{\mathrm{dist}}n.
 ```
 
-For an integer $3\le h\le\lfloor\beta\rfloor$, assume the existence of
-a unitary logical gate $U$ with uniformly bounded spread on $G_m$ whose action on the logical codespace obeys
+For an integer $`3\le h\le\lfloor\beta\rfloor`$, assume the existence of
+a unitary logical gate $`U`$ with uniformly bounded spread on $`G_m`$ whose action on the logical codespace obeys
 
 ```math
  \overline U\notin\mathrm{CH}_{h-1}.
@@ -112,7 +112,7 @@ Then
 
 The following definitions immediately precede Theorem 1.2 in the manuscript.
 
-At scale $L$, write $G_L$ for the check graph and $\mathcal S_L$ for
+At scale $`L`$, write $`G_L`$ for the check graph and $`\mathcal S_L`$ for
 the list of positive CSS Pauli checks, with multiplicities retained.
 Define
 
@@ -121,40 +121,40 @@ Define
 \qquad\text{(1.6)}
 ```
 
-Write $P_L^0$ for the ground-space projector. A perturbation of
-graph range $R_V<\infty$ has the form
+Write $`P_L^0`$ for the ground-space projector. A perturbation of
+graph range $`R_V<\infty`$ has the form
 
 ```math
  V_L=\sum_{\varnothing\ne X\subseteq V(G_L)}v_{L,X},\qquad
- \operatorname{diam}_{G_L}X\le R_V,\qquad
+ \mathrm{diam}_{G_L}\,X\le R_V,\qquad
  \eta(V_L)=\sup_q\sum_{X\ni q}\|v_{L,X}\|,
 \qquad\text{(1.7)}
 ```
 
-with self-adjoint terms $v_{L,X}$ supported on $X$. Let $E_j(t)$
-denote the eigenvalues of $H_L^0+tV_L$ in nondecreasing order,
+with self-adjoint terms $`v_{L,X}`$ supported on $`X`$. Let $`E_j(t)`$
+denote the eigenvalues of $`H_L^0+tV_L`$ in nondecreasing order,
 counting multiplicity.
 
 ## Theorem 1.2
 
-For every $\beta\ge2$, there is an infinite family
-$\{\mathcal C_m\}$ of CSS codes with parameters
-$[\![n_m,k_m,d_m]\!]$ and ordinary Pauli distance $d_m$. The specified
+For every $`\beta\ge2`$, there is an infinite family
+$`\{\mathcal C_m\}`$ of CSS codes with parameters
+$`[\![n_m,k_m,d_m]\!]`$ and ordinary Pauli distance $`d_m`$. The specified
 generating lists have uniformly bounded weight and degree.
 
 **(1)** **Code parameters and geometry.**
-For $L_m\to\infty$, their check connectivity graphs are
+For $`L_m\to\infty`$, their check connectivity graphs are
 connected and satisfy
 
 ```math
- \operatorname{diam} G_m=\Theta(L_m),\qquad
- |B_{G_m}(v,r)|=\Theta(r^\beta)\quad(1\le r\le\operatorname{diam} G_m)
+ \mathrm{diam}\,G_m=\Theta(L_m),\qquad
+ |B_{G_m}(v,r)|=\Theta(r^\beta)\quad(1\le r\le\mathrm{diam}\,G_m)
 \qquad\text{(1.8)}
 ```
 
 uniformly at every vertex. The chosen presentation and the
 minimum over connected generating presentations both have uniform
-intrinsic dimension $\beta$. The code parameters obey
+intrinsic dimension $`\beta`$. The code parameters obey
 
 ```math
  n_m=\Theta(L_m^\beta),\qquad
@@ -173,28 +173,28 @@ In particular,
 
 **(2)** **Hamiltonian stability.**
 
-Omitting $m$, the Hamiltonian
+Omitting $`m`$, the Hamiltonian
 [(1.6)](#hamiltonian-conventions) satisfies
 
 ```math
  \ker H_L^0=\mathcal C_L,\qquad
- \dim\ker H_L^0=2^{k},\qquad \operatorname{gap}(H_L^0)\ge1.
+ \dim\ker H_L^0=2^{k},\qquad \mathrm{gap}(H_L^0)\ge1.
 \qquad\text{(1.11)}
 ```
 
-For some $c_0>0$, every ball $B_{G_L}(v,c_0L)$ is correctable, and
+For some $`c_0>0`$, every ball $`B_{G_L}(v,c_0L)`$ is correctable, and
 the ground-space projector satisfies
 
 ```math
  P_L^0 O P_L^0=c_O P_L^0
- \quad\text{if }\operatorname{supp}(O)\subseteq B_{G_L}(v,c_0L).
+ \quad\text{if }\mathrm{supp}(O)\subseteq B_{G_L}(v,c_0L).
 \qquad\text{(1.12)}
 ```
 
-For each $R_V$ there are constants $\eta_0,C,c>0$, uniform in $L$
-and $V_L$, such that for all sufficiently large $L$ and
-$\eta(V_L)\le\eta_0$ the ground-state manifold is uniformly gapped and has degeneracy $2^{k}$
-for every $t\in[0,1]$, with
+For each $`R_V`$ there are constants $`\eta_0,C,c>0`$, uniform in $`L`$
+and $`V_L`$, such that for all sufficiently large $`L`$ and
+$`\eta(V_L)\le\eta_0`$ the ground-state manifold is uniformly gapped and has degeneracy $`2^{k}`$
+for every $`t\in[0,1]`$, with
 
 ```math
  E_{2^{k}}(t)-E_1(t)\le Cn_L\eta(V_L)e^{-cL},\qquad
@@ -202,7 +202,7 @@ for every $t\in[0,1]$, with
 \qquad\text{(1.13)}
 ```
 
-The splitting tends to zero as $L\to\infty$.
+The splitting tends to zero as $`L\to\infty`$.
 
 ## Repository contents and provenance
 
