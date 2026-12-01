@@ -1,0 +1,30 @@
+{
+  "schema": "portable-replay-helper-provenance-v1",
+  "runtime": "Lean 4.35.0",
+  "kernel": "Official Lean kernel; no separately implemented kernel is claimed.",
+  "derivation": "Lean helper sources are byte-identical to the accepted final local replay. The Python driver changes repository/package/runtime discovery and pins the public configuration; proof replay logic is retained.",
+  "lean_helpers": [
+    {
+      "path": "lean/DynamicRawReplay.lean",
+      "sha256": "ac9abe2ed22d3f9481879309bba0d1814258b6eb95a2edd47efbe96c12793f6b"
+    },
+    {
+      "path": "lean/RawOLeanClosure.lean",
+      "sha256": "541b8c0c123211695e6f1a65d8af3f7be9e5f4dba60fee763826de8da1a62c19"
+    },
+    {
+      "path": "lean/RawOLeanReconciliation.lean",
+      "sha256": "5ccfde7434b0d820fae3ad7aa57fe903cc7900274708c41878c7c2655fbe8827"
+    },
+    {
+      "path": "lean/ReplayAxiomsGraph.lean",
+      "sha256": "fcc273dc96207d10fa724749f7b5510da023ebf8cc705afc1a491e6b763cda2b"
+    },
+    {
+      "path": "lean/ReplayControlsAndAxioms753.lean",
+      "sha256": "02d6faba3c75b17c45ba25d1bebd1b3a14875d19a33238636c8653fe23f2cc7a"
+    }
+  ],
+  "scope": "All project theorem roots and mathematical definitions; only non-theorem parser/printer infrastructure in the two listed notation modules is not selected as roots. Every reachable dependency is still checked.",
+  "axiom_method": "Exact official axiom-dependency cases and cycle-safe reverse reachability; both main roots are compared against fresh official collectAxioms calls in the replayed environment."
+}

@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper,onecolumn]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator{\diam}{diam}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\setlength{\emergencystretch}{2em}
+\title{Original statements of Theorems 1.1 and 1.2}
+\date{}
+\begin{document}
+\maketitle
+\noindent These are the original main theorem statements from
+\emph{Saturating intrinsic geometry constraints of quantum codes},
+with the Hamiltonian conventions reproduced from the same manuscript.
+The theorem wording and equation numbers are retained.
+The repository README separately states the scope of the Lean formalization;
+this excerpt does not strengthen that scope.
+\setcounter{section}{1}
+\setcounter{theorem}{0}
+\setcounter{equation}{0}
+
+\begin{theorem}\label{thm:capacity}
+Let $\{\mathcal C_m\}_{m\in\mathbb N}$ be a family of qubit stabilizer
+codes with parameters $[\![n_m,k_m,d_m]\!]$ and $k_m\ge1$, and let
+$G_m$ be the check connectivity graph of its specified generating list.
+For $\beta\geq 2$ and $m\in\mathbb{N}_+$,
+\begin{enumerate}
+\item[\textnormal{(1)}] \textnormal{\textbf{Intrinsic code capacity I.}}
+Assume that the graph family has \emph{finite intrinsic dimension}
+and satisfies
+\begin{equation}\label{eq:localized-ball-hypothesis}
+ |B_{G_m}(v,r)|\le C_b r^\beta
+ \qquad(v\in V(G_m),\ r\ge1),
+\end{equation}
+with $C_b$ independent of $m,v,r$. Then, without any gate assumption,
+\begin{equation}\label{eq:localized-k-bound}
+ k d^{\frac{2}{\beta-1}}\le K_{\mathrm I}n.
+\end{equation}
+The exponent $\beta$ in the volume bound need not equal the intrinsic
+dimension of the family.
+
+\item[\textnormal{(2)}] \textnormal{\textbf{Intrinsic code capacity II.}}
+Under the same geometric assumptions as part~(1), the general
+distance bound is
+\[
+ d^{\frac{\beta}{\beta-1}}\le K_{\mathrm{dist}}n.
+\]
+For an integer $3\le h\le\lfloor\beta\rfloor$, assume the existence of
+a unitary logical gate $U$ with uniformly bounded spread on $G_m$ whose action on the logical codespace obeys
+\begin{equation}\label{eq:joint-weak-gate}
+ \overline U\notin\mathrm{CH}_{h-1}.
+\end{equation}
+Then
+\begin{equation}\label{eq:joint-distance-bound}
+ d^{\frac{\beta}{\beta+1-h}}\le K_{\mathrm{II}}n.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\newpage\noindent\textbf{Hamiltonian conventions.}
+\setcounter{equation}{5}
+At scale $L$, write $G_L$ for the check graph and $\mathcal S_L$ for
+the list of positive CSS Pauli checks, with multiplicities retained.
+Define
+\begin{equation}\label{fto:eq:hamiltonian}
+ H_L^0=\sum_{g\in\mathcal S_L}\frac{I-g}{2}.
+\end{equation}
+Write $P_L^0$ for the ground-space projector. A perturbation of
+graph range $R_V<\infty$ has the form
+\begin{equation}\label{fto:eq:perturbation}
+ V_L=\sum_{\varnothing\ne X\subseteq V(G_L)}v_{L,X},\qquad
+ \diam_{G_L}X\le R_V,\qquad
+ \eta(V_L)=\sup_q\sum_{X\ni q}\|v_{L,X}\|,
+\end{equation}
+with self-adjoint terms $v_{L,X}$ supported on $X$. Let $E_j(t)$
+denote the eigenvalues of $H_L^0+tV_L$ in nondecreasing order,
+counting multiplicity.
+
+\begin{theorem}
+\label{thm:saturation}\label{fto:thm:stability}
+For every $\beta\ge2$, there is an infinite family
+$\{\mathcal C_m\}$ of CSS codes with parameters
+$[\![n_m,k_m,d_m]\!]$ and ordinary Pauli distance $d_m$. The specified
+generating lists have uniformly bounded weight and degree.
+
+\begin{enumerate}
+\item[\textnormal{(1)}] \textbf{Code parameters and geometry.}
+For $L_m\to\infty$, their check connectivity graphs are
+connected and satisfy
+\begin{equation}\label{eq:balls}
+ \diam G_m=\Theta(L_m),\qquad
+ |B_{G_m}(v,r)|=\Theta(r^\beta)\quad(1\le r\le\diam G_m)
+\end{equation}
+uniformly at every vertex. The chosen presentation and the
+minimum over connected generating presentations both have uniform
+intrinsic dimension $\beta$. The code parameters obey
+\begin{equation}\label{eq:parameters}
+ n_m=\Theta(L_m^\beta),\qquad
+ k_m=\Theta(L_m^{\beta-2}),\qquad
+ d_m=\Theta(L_m^{\beta-1}).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:main-saturation}
+ k_m d_m^{\frac{2}{\beta-1}}=\Theta(n_m),\qquad
+ d_m^{\frac{\beta}{\beta-1}}=\Theta(n_m).
+\end{equation}
+
+\item[\textnormal{(2)}] \textbf{Hamiltonian stability.}
+\label{sec:hamiltonian-result}
+Omitting $m$, the Hamiltonian
+\eqref{fto:eq:hamiltonian} satisfies
+\begin{equation}\label{uni:eq:exact-degeneracy}
+ \ker H_L^0=\mathcal C_L,\qquad
+ \dim\ker H_L^0=2^{k},\qquad \operatorname{gap}(H_L^0)\ge1.
+\end{equation}
+For some $c_0>0$, every ball $B_{G_L}(v,c_0L)$ is correctable, and
+the ground-space projector satisfies
+\begin{equation}\label{fto:eq:indistinguishability}
+ P_L^0 O P_L^0=c_O P_L^0
+ \quad\text{if }\supp(O)\subseteq B_{G_L}(v,c_0L).
+\end{equation}
+For each $R_V$ there are constants $\eta_0,C,c>0$, uniform in $L$
+and $V_L$, such that for all sufficiently large $L$ and
+$\eta(V_L)\le\eta_0$ the ground-state manifold is uniformly gapped and has degeneracy $2^{k}$
+for every $t\in[0,1]$, with
+\begin{equation}\label{fto:eq:band}
+ E_{2^{k}}(t)-E_1(t)\le Cn_L\eta(V_L)e^{-cL},\qquad
+ E_{2^{k}+1}(t)-E_{2^{k}}(t)\ge\frac{1}{2}.
+\end{equation}
+The splitting tends to zero as $L\to\infty$.
+\end{enumerate}
+\end{theorem}
+\end{document}

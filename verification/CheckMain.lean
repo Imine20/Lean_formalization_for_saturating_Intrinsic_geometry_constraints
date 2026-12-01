@@ -1,0 +1,6 @@
+import FractalArticle.MainTheorems
+
+#check FractionalDimension.CapacityMain.theorem_1_1
+#check FractionalDimension.SaturationMain.theorem_1_2
+#print axioms FractionalDimension.CapacityMain.theorem_1_1
+#print axioms FractionalDimension.SaturationMain.theorem_1_2

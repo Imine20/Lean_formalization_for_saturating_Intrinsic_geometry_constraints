@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "platform": "macOS arm64",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "project_modules_freshly_compiled": 1035,
+  "mathematical_roots_audited": 18072,
+  "full_stored_closure_records_replayed": 94230,
+  "kernel": "official Lean; initially empty environment; trust level zero",
+  "separately_implemented_kernel": false,
+  "literal_returned_record_comparison": true,
+  "kernel_controls": [
+    "STANDARD_AXIOM_PROPER_SUBSET_AND_EMPTY_SMOKE_CONTROLS_PASS",
+    "POSITIVE_TRUE_KERNEL_CONTROL_PASS",
+    "NEGATIVE_FALSE_KERNEL_REJECTION_PASS",
+    "LITERAL_AST_BINDER_NEGATIVE_CONTROL_PASS",
+    "DISCARDED_CONTROL_ENVIRONMENTS_CLEAN_BASE_PASS",
+    "ACTUALLY_REPLAYED_ALL_RAW_STANDARD3_PASS"
+  ],
+  "main_roots": [
+    "FractionalDimension.CapacityMain.theorem_1_1",
+    "FractionalDimension.SaturationMain.theorem_1_2"
+  ],
+  "main_root_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_sources_digest": "97f4fbdcebc272cef521381929f26553cd420d7130639e306224c6b2200867fa",
+  "project_sources_digest_encoding": "SHA256 of UTF-8 lines sorted by repository-relative path: SHA256(file bytes), two ASCII spaces, path, LF. Includes all .lean files under src and capacity-no-gate/src.",
+  "receipt_hashes": {
+    "build-result.json": "194a90bc938b31e8f3062bdea470791850ab297ba0a1f5d71997912e9ef040f0",
+    "inspect-result.json": "2d6ed02680d7433286e3b27777f3d620fc2d0fc0b698c7cfaea403d0ee89e3e0",
+    "inspect-integrity.json": "e26334f2f45d271c01a8bfc8356f13dbb52a556bc1a9aee6587bd8c839e7a779",
+    "kernel-result.json": "81cbba58e89e5a0e461fb824a2bf8fcc226a366afd6207f36c6760a5064b539e",
+    "kernel-integrity.json": "7ba40aad22e899aa60ea0b6d0eec77388c66110ffecbca7696aa666d32864200"
+  },
+  "semantic_scope": "See README: isolated rank-2^k perturbed band; not exact degeneracy of a single perturbed eigenvalue. Family-uniform capacity constants; no separate Q-parameterized public corollary.",
+  "external_dependencies": "Pinned package artifacts; complete reachable stored proof closure replayed; external sources not all rebuilt."
+}
