@@ -69,18 +69,18 @@ For $\beta\geq 2$ and $m\in\mathbb{N}_+$,
 Assume that the graph family has *finite intrinsic dimension*
 and satisfies
 
-$$
+```math
  |B_{G_m}(v,r)|\le C_b r^\beta
  \qquad(v\in V(G_m),\ r\ge1),
-\tag{1.1}
-$$
+\qquad\text{(1.1)}
+```
 
 with $C_b$ independent of $m,v,r$. Then, without any gate assumption,
 
-$$
+```math
  k d^{\frac{2}{\beta-1}}\le K_{\mathrm I}n.
-\tag{1.2}
-$$
+\qquad\text{(1.2)}
+```
 
 The exponent $\beta$ in the volume bound need not equal the intrinsic
 dimension of the family.
@@ -89,24 +89,24 @@ dimension of the family.
 Under the same geometric assumptions as part (1), the general
 distance bound is
 
-$$
+```math
  d^{\frac{\beta}{\beta-1}}\le K_{\mathrm{dist}}n.
-$$
+```
 
 For an integer $3\le h\le\lfloor\beta\rfloor$, assume the existence of
 a unitary logical gate $U$ with uniformly bounded spread on $G_m$ whose action on the logical codespace obeys
 
-$$
+```math
  \overline U\notin\mathrm{CH}_{h-1}.
-\tag{1.3}
-$$
+\qquad\text{(1.3)}
+```
 
 Then
 
-$$
+```math
  d^{\frac{\beta}{\beta+1-h}}\le K_{\mathrm{II}}n.
-\tag{1.4}
-$$
+\qquad\text{(1.4)}
+```
 
 ## Hamiltonian conventions
 
@@ -116,20 +116,20 @@ At scale $L$, write $G_L$ for the check graph and $\mathcal S_L$ for
 the list of positive CSS Pauli checks, with multiplicities retained.
 Define
 
-$$
+```math
  H_L^0=\sum_{g\in\mathcal S_L}\frac{I-g}{2}.
-\tag{1.6}
-$$
+\qquad\text{(1.6)}
+```
 
 Write $P_L^0$ for the ground-space projector. A perturbation of
 graph range $R_V<\infty$ has the form
 
-$$
+```math
  V_L=\sum_{\varnothing\ne X\subseteq V(G_L)}v_{L,X},\qquad
  \operatorname{diam}_{G_L}X\le R_V,\qquad
  \eta(V_L)=\sup_q\sum_{X\ni q}\|v_{L,X}\|,
-\tag{1.7}
-$$
+\qquad\text{(1.7)}
+```
 
 with self-adjoint terms $v_{L,X}$ supported on $X$. Let $E_j(t)$
 denote the eigenvalues of $H_L^0+tV_L$ in nondecreasing order,
@@ -146,61 +146,61 @@ generating lists have uniformly bounded weight and degree.
 For $L_m\to\infty$, their check connectivity graphs are
 connected and satisfy
 
-$$
+```math
  \operatorname{diam} G_m=\Theta(L_m),\qquad
  |B_{G_m}(v,r)|=\Theta(r^\beta)\quad(1\le r\le\operatorname{diam} G_m)
-\tag{1.8}
-$$
+\qquad\text{(1.8)}
+```
 
 uniformly at every vertex. The chosen presentation and the
 minimum over connected generating presentations both have uniform
 intrinsic dimension $\beta$. The code parameters obey
 
-$$
+```math
  n_m=\Theta(L_m^\beta),\qquad
  k_m=\Theta(L_m^{\beta-2}),\qquad
  d_m=\Theta(L_m^{\beta-1}).
-\tag{1.9}
-$$
+\qquad\text{(1.9)}
+```
 
 In particular,
 
-$$
+```math
  k_m d_m^{\frac{2}{\beta-1}}=\Theta(n_m),\qquad
  d_m^{\frac{\beta}{\beta-1}}=\Theta(n_m).
-\tag{1.10}
-$$
+\qquad\text{(1.10)}
+```
 
 **(2)** **Hamiltonian stability.**
 
 Omitting $m$, the Hamiltonian
 [(1.6)](#hamiltonian-conventions) satisfies
 
-$$
+```math
  \ker H_L^0=\mathcal C_L,\qquad
  \dim\ker H_L^0=2^{k},\qquad \operatorname{gap}(H_L^0)\ge1.
-\tag{1.11}
-$$
+\qquad\text{(1.11)}
+```
 
 For some $c_0>0$, every ball $B_{G_L}(v,c_0L)$ is correctable, and
 the ground-space projector satisfies
 
-$$
+```math
  P_L^0 O P_L^0=c_O P_L^0
  \quad\text{if }\operatorname{supp}(O)\subseteq B_{G_L}(v,c_0L).
-\tag{1.12}
-$$
+\qquad\text{(1.12)}
+```
 
 For each $R_V$ there are constants $\eta_0,C,c>0$, uniform in $L$
 and $V_L$, such that for all sufficiently large $L$ and
 $\eta(V_L)\le\eta_0$ the ground-state manifold is uniformly gapped and has degeneracy $2^{k}$
 for every $t\in[0,1]$, with
 
-$$
+```math
  E_{2^{k}}(t)-E_1(t)\le Cn_L\eta(V_L)e^{-cL},\qquad
  E_{2^{k}+1}(t)-E_{2^{k}}(t)\ge\frac{1}{2}.
-\tag{1.13}
-$$
+\qquad\text{(1.13)}
+```
 
 The splitting tends to zero as $L\to\infty$.
 
